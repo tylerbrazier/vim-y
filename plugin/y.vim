@@ -6,11 +6,11 @@ let g:loaded_y = 1
 nnoremap y. :Y %:.<CR>
 nnoremap y~ :Y %:~<CR>
 nnoremap y% :call <SID>hints()<CR>:Y %:
-nnoremap y: :call <SID>hints(line('.'))<CR>:.Y %:
+vnoremap Y :Y %:<Up>
 
-command -count -nargs=1 Y call s:y(<q-args>, <count>)
+command -range -nargs=1 Y call s:y(<q-args>, <range>, <line1>, <line2>)
 
-function s:y(fnmods, line)
+function s:y(fnmods, range, line1, line2)
 	let f = expand(a:fnmods)
 
 	if empty(f)
@@ -18,8 +18,11 @@ function s:y(fnmods, line)
 		return
 	endif
 
-	if !empty(a:line)
-		let f ..= ':'..a:line
+	if a:range > 0
+		let f ..= ':'..a:line1
+		if a:line1 != a:line2
+			let f ..= '-'..a:line2
+		endif
 	endif
 
 	let @" = f
@@ -36,11 +39,10 @@ function s:y(fnmods, line)
 	echo 'Yanked' f
 endfunction
 
-function s:hints(line=0)
+function s:hints()
 	echo '(:help filename-modifiers)'
 	for c in ['t', '.', '~', 'p', 'h', '~:h', 'p:h']
 		let fmod = '%:'..c
 		echo fmod.."\t"..expand(fmod)
-				\..(!empty(a:line) ? ':'..a:line : '')
 	endfor
 endfunction

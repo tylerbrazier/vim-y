@@ -3,10 +3,9 @@ if exists("g:loaded_y") || &cp
 endif
 let g:loaded_y = 1
 
-nnoremap y. :Y %:.<CR>
-nnoremap y~ :Y %:~<CR>
-nnoremap y% :call <SID>hints()<CR>:Y %:
-vnoremap Y :Y %:<Up>
+nnoremap gY :Y %:<Up><CR>
+nnoremap gyy :.Y %:<Up><CR>
+vnoremap gy :Y %:<Up><CR>
 
 command -range -nargs=1 Y call s:y(<q-args>, <range>, <line1>, <line2>)
 
@@ -37,12 +36,4 @@ function s:y(fnmods, range, line1, line2)
 
 	redraw " avoid the 'Press ENTER ...' prompt
 	echo 'Yanked' f
-endfunction
-
-function s:hints()
-	echo '(:help filename-modifiers)'
-	for c in ['t', '.', '~', 'p', 'h', '~:h', 'p:h']
-		let fmod = '%:'..c
-		echo fmod.."\t"..expand(fmod)
-	endfor
 endfunction
